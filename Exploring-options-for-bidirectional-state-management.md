@@ -20,7 +20,7 @@ const [total, setTotal] = useState<number>(0); // ts
 
 <p>&nbsp;</p>
 
-# Current Setup
+# Vanilla Setup
 
 We have a variable, `total`, that we want to keep synchronized with Swift variable, `@State var total: Double`.
 
