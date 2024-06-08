@@ -14,9 +14,9 @@ const [total, setTotal] = useState<number>(0); // ts
 
 ### Progress
 
-- [ ] React → Swift milestone
-- [x] Swift → React milestone
-- [ ] Combined solution
+- [ ] [React → Swift milestone](https://github.com/TypeSwift/Demo/wiki/Exploring-options-for-bidirectional-state-management#react--swift)
+- [x] [Swift → React milestone](https://github.com/TypeSwift/Demo/wiki/Exploring-options-for-bidirectional-state-management#swift--react)
+- [ ] [Combined Solution](https://github.com/TypeSwift/Demo/wiki/Exploring-options-for-bidirectional-state-management#combined--solution)
 
 <p>&nbsp;</p>
 
@@ -157,11 +157,13 @@ Not sure if any of this is possible; ideally, we're looking to satisfy at least 
 - Solutions that add a layer to vanilla React without affecting the underlying functionality
 - Solutions that do not add any new lines of code
 
-Potential solutions could include:
+<p>&nbsp;</p>
 
-### Decorators
+**Potential solutions could include:**
 
-Note: Decorators are limited in tsx.
+### 1. Decorators
+
+*Note: Decorators are limited in tsx.*
 
 ```tsx
 @expose
@@ -173,7 +175,7 @@ const updateTotal = (newTotal: number) => {
 };
 ```
 
-### Custom Hooks
+### 2. Custom Hooks
 
 Point to `updateTotal` in the `useCustomState` hook declaration.
 
@@ -185,7 +187,7 @@ const updateTotal = (newTotal: number) => {
 };
 ```
 
-### Custom Types
+### 3. Custom Types
 
 `expose` would be equivalent to `const`, but with the functionality described above.
 
