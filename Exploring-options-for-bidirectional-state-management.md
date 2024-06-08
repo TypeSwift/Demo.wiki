@@ -16,7 +16,9 @@ const [total, setTotal] = useState<number>(0); // ts
 
 - [ ] React → Swift milestone
 - [x] Swift → React milestone
-- [ ] Combined solution(?)
+- [ ] Combined solution
+
+<p>&nbsp;</p>
 
 # Current Setup
 
@@ -24,7 +26,7 @@ We have a variable, `total`, that we want to keep synchronized with Swift variab
 
 Let's start with introducing a basic setup for this functionality:
 
-
+<p>&nbsp;</p>
 
 ## React → Swift
 
@@ -96,6 +98,8 @@ Shrink this boilerplate code down to:
 const [total, setTotal] = useCustomState<number>(0);
 ```
 
+<p>&nbsp;</p>
+
 ## Swift → React
 
 Using the following code, we will update the React state variable upon changes made to the Swift state variable.
@@ -143,6 +147,8 @@ useExpose(updateTotal);
 ```
 
 - [x] Completed: see [useExpose.ts](https://github.com/TypeSwift/Demo/blob/main/ReactDemo/src/hooks/useExpose.ts)
+
+<p>&nbsp;</p>
 
 ## Combined Solution
 
