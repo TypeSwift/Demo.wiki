@@ -1,3 +1,5 @@
+# Goal
+
 The goal is to minimize as much template code as possible. The ideal scenario is only having to declare state variables once, leaving our code handle the rest. I.e.
 
 ```ts
@@ -9,6 +11,12 @@ const [total, setTotal] = useState<number>(0); // ts
 ```swift
 @State var total: Double // swift
 ```
+
+### Progress
+
+- [ ] React → Swift milestone
+- [x] Swift → React milestone
+- [ ] Combined solution(?)
 
 # Current Setup
 
@@ -61,6 +69,7 @@ const MyComponent: React.FC = () => {
     setTotal(newTotal);
   };
 
+  // notify Swift of new value
   const notifySwiftOfChange = (value: number) => {
     if (window.webkit?.messageHandlers?.total) {
       window.webkit.messageHandlers.total.postMessage(value);
@@ -96,9 +105,9 @@ Using the following code, we will update the React state variable upon changes m
 ```tsx
 import React, { useEffect, useState } from 'react';
 
+// declare exposed type
 declare global {
   interface Window {
-    // declare exposed type
     updateTotal: (value: number) => void;
   }
 }
@@ -124,4 +133,60 @@ const MyComponent: React.FC = () => {
 };
 
 export default MyComponent;
+```
+
+### Milestone Goal
+Shrink this boilerplate code down to a custom hook:
+
+```tsx
+useExpose(updateTotal);
+```
+
+- [x] Completed: see [useExpose.ts](https://github.com/TypeSwift/Demo/blob/main/ReactDemo/src/hooks/useExpose.ts)
+
+## Combined Solution
+
+Not sure if any of this is possible; ideally, we're looking to satisfy at least one of two requirements: 
+
+- Solutions that add a layer to vanilla React without affecting the underlying functionality
+- Solutions that do not add any new lines of code
+
+Potential solutions could include:
+
+### Decorators
+
+Note: Decorators are limited in tsx.
+
+```tsx
+@expose
+const [total, setTotal] = useState<number>(0);
+
+@expose
+const updateTotal = (newTotal: number) => {
+  setTotal(newTotal);
+};
+```
+
+### Custom Hooks
+
+Point to `updateTotal` in the `useCustomState` hook declaration.
+
+```tsx
+const [total, setTotal] = useCustomState<number>(0, updateTotal);
+
+const updateTotal = (newTotal: number) => {
+  setTotal(newTotal);
+};
+```
+
+### Custom Types
+
+`expose` would be equivalent to `const`, but with the functionality described above.
+
+```tsx
+expose [total, setTotal] = useState<number>(0);
+
+expose updateTotal = (newTotal: number) => {
+  setTotal(newTotal);
+};
 ```
