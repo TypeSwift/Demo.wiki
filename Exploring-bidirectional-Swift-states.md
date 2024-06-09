@@ -82,5 +82,7 @@ class Variables {
 
 ```swift
 @Environment(\.variable) private var variable
-variable.switchValue // direct usage
+
+variable.switchValue  // call directly
+variable.$switchValue // edit directly
 ```
